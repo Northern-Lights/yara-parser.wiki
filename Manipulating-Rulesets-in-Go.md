@@ -36,7 +36,7 @@ func main() {
 		panic(err)
 	}
 
-	// Get parse the ruleset
+	// Get the ruleset
 	ruleset, err := grammar.Parse(f, os.Stderr)
 	if err != nil {
 		panic(err)
@@ -54,7 +54,9 @@ func main() {
 	rule := &ruleset.Rules[0] // Pointer, because we want to modify the rule
 	rule.Strings = append(rule.Strings, newString)
 
-	// Update the version and set it to active
+	// Update the version and set it to active.
+	// rule.Meta is not a map field; it MUST be a slice
+	// because duplicate keys are allowed in YARA metas
 	for i := range rule.Meta {
 		k, v := rule.Meta[i].Key, rule.Meta[i].Val
 		switch k {
