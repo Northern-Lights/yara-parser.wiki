@@ -103,4 +103,4 @@ Some caveats include the following:
 
 - The condition is just a string, and the addition of `$s2` is valid only because the condition contains `all of them`.  If the condition were originally `$s1 and pe.is_64bit()`, then `$s2` would have to be added to the condition's text string, otherwise it would not compile as a YARA rule.
 - Indenting is assumed to be 2 spaces
-- #11 comments are stripped from the ruleset
+- See issue #11: comments are stripped from the ruleset
